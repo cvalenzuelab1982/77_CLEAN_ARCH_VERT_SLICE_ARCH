@@ -15,7 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="CasosDeUso\Servicio\Consultas\" />
+    <Folder Include="CasosDeUso\Externo\KMMP\Comandos\" />
+    <Folder Include="CasosDeUso\Seguridad\Consultas\" />
+    <Folder Include="CasosDeUso\Tarifario\Comandos\" />
   </ItemGroup>
 
 </Project>

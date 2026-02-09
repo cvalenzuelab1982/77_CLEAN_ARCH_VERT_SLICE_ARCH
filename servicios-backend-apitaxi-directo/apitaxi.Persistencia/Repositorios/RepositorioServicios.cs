@@ -1,42 +1,57 @@
-﻿using ApiTaxi.Aplicacion.Contratos.Repositorios;
-using ApiTaxi.Dominio.Entidades;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Comandos.AnularServicio;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Comandos.CancelarServicio;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Comandos.CrearServicio;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Consultas.ObtenerEstados;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Consultas.ObtenerServicioInformacion;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Consultas.ObtenerServiciosRealizados;
+using ApiTaxi.Aplicacion.CasosDeUso.Servicio.Dtos;
+using ApiTaxi.Aplicacion.Contratos.Repositorios;
+using ApiTaxi.Persistencia.Servicios.Auditoria;
 
 namespace ApiTaxi.Persistencia.Repositorios
 {
     public class RepositorioServicios : IRepositorioServicios
     {
-        public RepositorioServicios()
+        private readonly IContextoUsuarioActual _contextoUsuario;
+
+        public RepositorioServicios(IContextoUsuarioActual contextoUsuario)
         {
-            
+            _contextoUsuario = contextoUsuario;
         }
 
-        public Task Actualizar(Servicio entidad)
+        public Task<ServicioAnularResponseDto> AnularServicio(CmdAnularServicio request)
+        {
+            var usuarioIdAuditoria = int.TryParse(_contextoUsuario.IdUsuario, out int id) ? id : (object)DBNull.Value;
+
+            throw new NotImplementedException();
+        }
+
+        public Task<ServicioCancelarResponseDto> CancelarServicio(CmdCancelarServicio request)
+        {
+            var usuarioIdAuditoria = int.TryParse(_contextoUsuario.IdUsuario, out int id) ? id : (object)DBNull.Value;
+
+            throw new NotImplementedException();
+        }
+
+        public Task<EstadoDto> ObtenerEstado(ConsultaObtenerEstados request)
         {
             throw new NotImplementedException();
         }
 
-        public Task<Servicio> Agregar(Servicio entidad)
+        public Task<ServicioInformacionResponseDto> ObtenerServicioInformacion(ConsultaObtenerServicioInformacion request)
         {
             throw new NotImplementedException();
         }
 
-        public Task Borrar(Servicio entidad)
+        public Task<List<ServicioRealizadoResponseDto>> ObtenerServiciosRealizados(ConsultaObtenerServiciosRealizados request)
         {
             throw new NotImplementedException();
         }
 
-        public Task<Servicio?> ObtenerPorId(int id)
+        public Task<ServicioDto> RegistrarServicio(CmdCrearServicio request)
         {
-            throw new NotImplementedException();
-        }
+            var usuarioIdAuditoria = int.TryParse(_contextoUsuario.IdUsuario, out int id) ? id : (object)DBNull.Value;
 
-        public Task<IEnumerable<Servicio>> Obtenertodos()
-        {
             throw new NotImplementedException();
         }
     }

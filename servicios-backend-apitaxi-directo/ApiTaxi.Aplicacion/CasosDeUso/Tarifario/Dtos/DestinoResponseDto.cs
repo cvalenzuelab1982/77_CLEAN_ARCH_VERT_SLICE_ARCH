@@ -2,21 +2,21 @@
 {
     public class DestinoResponseDto
     {
-        public required decimal LatitudOrigen { get; set; }
-        public required decimal LongitudOrigen { get; set; }
-        public required decimal LatitudDestino { get; set; }
-        public required decimal LongitudDestino { get; set; }
-        public required string DireccionOrigen { get; set; } = null!;
-        public required int NumeroDireccionOrigen { get; set; }
-        public required string DireccionDestino { get; set; } = null!;
-        public required int NumeroDireccionDestino { get; set; }
-        public required int Orden { get; set; }
-        public required decimal DistanciaDestinoKilometro { get; set; }
-        public required decimal Precio { get; set; }
+        public decimal LatitudOrigen { get; set; }
+        public decimal LongitudOrigen { get; set; }
+        public decimal LatitudDestino { get; set; }
+        public decimal LongitudDestino { get; set; }
+        public string DireccionOrigen { get; set; } = null!;
+        public int NumeroDireccionOrigen { get; set; }
+        public string DireccionDestino { get; set; } = null!;
+        public int NumeroDireccionDestino { get; set; }
+        public int Orden { get; set; }
+        public decimal DistanciaDestinoKilometro { get; set; }
+        public decimal Precio { get; set; }
         public string? FechaInicio { get; set; }
         public string? FechaFin { get; set; }
-        public required string ZonaOrigen { get; set; } = null!;
-        public required string ZonaDestino { get; set; } = null!;
-        public required bool Negociado { get; set; }
+        public string ZonaOrigen { get; set; } = null!;
+        public string ZonaDestino { get; set; } = null!;
+        public bool Negociado { get; set; }
     }
 }
